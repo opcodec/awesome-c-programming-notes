@@ -74,7 +74,11 @@ They always produce either `1` (true) or `0` (false).
 | :--- | :--- |
 | `!` | Logical NOT (Negation) |
 | `&&` | Logical AND |
+<<<<<<< HEAD
 | `||` | Logical OR |
+=======
+| `\|\|` | Logical OR |
+>>>>>>> 1b69de2 (Add conditional statements notes)
 
 The logical NOT (`!`) operator is unary, while logical AND (`&&`) and logical OR (`||`) are binary operators.
 
@@ -112,3 +116,203 @@ Since logical AND requires both conditions to be true, the entire expression is 
 Therefore, C skips evaluating the right operand.
 
 **Key Point:** Short-circuit evaluation prevents division by zero in this example because `j / i` is evaluated only when `i` is non-zero.
+<<<<<<< HEAD
+=======
+
+
+## The if Statement
+
+The `if` statement is a conditional statement that allows a program to execute a statement based on the value of an expression.
+
+### Syntax
+
+```c
+if (expression)
+    statement;
+```
+
+The parentheses around the expression are mandatory.
+
+### How an if Statement Works
+
+1. The `if` statement evaluates the expression inside the parentheses.
+2. If the expression produces a non-zero value, which C interprets as true, the statement is executed.
+3. If the expression produces `0` (false), the statement is skipped.
+
+### Example
+
+```c
+if (line_num == MAX_LINES)
+    line_num = 0;
+```
+
+The statement `line_num = 0;` executes only if `line_num == MAX_LINES` is true (produces a non-zero value).
+
+---
+
+### Compound Statements
+
+A compound statement allows multiple statements to be grouped together using curly braces (`{}`).
+
+This is useful when we need to execute more than one statement after a condition.
+
+### Syntax
+
+```c
+if (expression) {
+    statement1;
+    ...
+    statementN;
+}
+```
+
+### Example
+
+```c
+if (line_num == MAX_LINES) {
+    line_num = 0;
+    page_num++;
+}
+```
+
+Here, both statements are executed if the condition is true.
+
+---
+
+## The else Clause
+
+An `if` statement can also have an `else` clause.
+
+The `else` clause is executed when the expression in the `if` statement is false (`0`).
+
+### Syntax
+
+```c
+if (expression) {
+    statement1;
+}
+else {
+    statement2;
+}
+```
+
+### Example
+
+```c
+if (i > j) {
+    max = i;
+}
+else {
+    max = j;
+}
+```
+
+Here:
+
+- If `i > j` is true, `max` is assigned the value of `i`.
+- Otherwise, `max` is assigned the value of `j`.
+
+---
+
+## Nested if-else Statements
+
+A nested `if-else` statement is an `if-else` statement placed inside another `if` or `else` block.
+
+It is useful when multiple conditions need to be checked.
+
+### Example
+
+```c
+if (i > j) {
+    if (i > k)
+        max = i;
+    else
+        max = k;
+}
+else {
+    if (j > k)
+        max = j;
+    else
+        max = k;
+}
+```
+
+This example compares `i`, `j`, and `k` and stores the largest value in `max`.
+
+---
+
+## Cascaded if Statements
+
+Cascaded `if` statements, also called **else-if chains**, are used to check multiple conditions in sequence.
+
+They provide an alternative to nested `if-else` statements when several conditions need to be tested.
+
+### Syntax
+
+```c
+if (expression1) {
+    statement1;
+}
+else if (expression2) {
+    statement2;
+}
+else if (expression3) {
+    statement3;
+}
+else {
+    statement4;
+}
+```
+
+### Example
+
+```c
+if (n < 0) {
+    printf("n is less than 0\n");
+}
+else if (n == 0) {
+    printf("n is equal to 0\n");
+}
+else {
+    printf("n is greater than 0\n");
+}
+```
+
+### Explanation
+
+1. If `n < 0` is true, the first block executes.
+2. Otherwise, if `n == 0` is true, the second block executes.
+3. If neither condition is true, the `else` block executes.
+
+**Note:** In an `if-else if-else` chain, only the first matching branch is executed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+>>>>>>> 1b69de2 (Add conditional statements notes)
