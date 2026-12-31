@@ -74,11 +74,7 @@ They always produce either `1` (true) or `0` (false).
 | :--- | :--- |
 | `!` | Logical NOT (Negation) |
 | `&&` | Logical AND |
-<<<<<<< HEAD
-| `||` | Logical OR |
-=======
 | `\|\|` | Logical OR |
->>>>>>> 1b69de2 (Add conditional statements notes)
 
 The logical NOT (`!`) operator is unary, while logical AND (`&&`) and logical OR (`||`) are binary operators.
 
@@ -116,8 +112,6 @@ Since logical AND requires both conditions to be true, the entire expression is 
 Therefore, C skips evaluating the right operand.
 
 **Key Point:** Short-circuit evaluation prevents division by zero in this example because `j / i` is evaluated only when `i` is non-zero.
-<<<<<<< HEAD
-=======
 
 
 ## The if Statement
@@ -286,6 +280,157 @@ else {
 
 **Note:** In an `if-else if-else` chain, only the first matching branch is executed.
 
+## The "Dangling else" Problem
+
+In nested `if` statements, we must be careful about the **dangling else problem**.
+
+For example:
+
+```c
+if (y != 0)
+    if (x != 0)
+        result = x / y;
+else
+    printf("Error: y is equal to 0\n");
+```
+
+In this example, it may not be clear which `if` statement the `else` belongs to.
+
+The indentation suggests that the `else` belongs to the outer `if`.
+
+However, in C, an `else` is always associated with the **nearest unmatched `if` statement**.
+
+Therefore, in this example, the `else` belongs to the inner `if`, not the outer one.
+
+To make the `else` belong to the outer `if`, we can use braces (`{}`).
+
+### Corrected Example
+
+```c
+if (y != 0) {
+    if (x != 0)
+        result = x / y;
+}
+else {
+    printf("Error: y is equal to 0\n");
+}
+```
+
+**Key Point:** Using braces makes the relationship between `if` and `else` clear and helps avoid the dangling else problem.
+
+---
+
+## Conditional Expressions
+
+Besides conditional statements, C also provides a **conditional operator** that allows us to choose between two expressions based on a condition.
+
+The conditional operator consists of two symbols: `?` and `:`.
+
+It is the only ternary operator in C, meaning it works with three operands.
+
+### Syntax
+
+```c
+expr1 ? expr2 : expr3
+```
+
+It can be read as:
+
+**"If expr1 is true, evaluate expr2; otherwise, evaluate expr3."**
+
+### How It Works
+
+1. First, `expr1` is evaluated.
+2. If `expr1` is non-zero (true), `expr2` is evaluated.
+3. If `expr1` is zero (false), `expr3` is evaluated.
+4. The result of the conditional expression comes from the selected expression.
+
+Only one of `expr2` or `expr3` is evaluated.
+
+### Example
+
+```c
+int i, j, k;
+
+i = 1;
+j = 2;
+
+k = i > j ? i : j;          // k is now 2
+k = (i >= 0 ? i : 0) + j;  // k is now 3
+```
+
+### Explanation
+
+In the first expression:
+
+```c
+k = i > j ? i : j;
+```
+
+- `i > j` is false because `1` is not greater than `2`.
+- Therefore, `j` is selected.
+- The value of `k` becomes `2`.
+
+In the second expression:
+
+```c
+k = (i >= 0 ? i : 0) + j;
+```
+
+- `i >= 0` is true because `i` is `1`.
+- Therefore, `i` is selected.
+- The expression becomes `1 + 2`.
+- The value of `k` becomes `3`.
+
+---
+
+### Using Conditional Expressions Instead of if-else
+
+Conditional expressions can make code shorter, although they may sometimes make it harder to understand.
+
+They are especially useful for simple conditions.
+
+For example, instead of writing:
+
+```c
+if (i > j)
+    return i;
+else
+    return j;
+```
+
+We can simply write:
+
+```c
+return i > j ? i : j;
+```
+
+Both forms return the greater of the two values.
+
+---
+
+### Using Conditional Expressions with printf()
+
+Conditional expressions can also be used as arguments in function calls.
+
+For example, instead of writing:
+
+```c
+if (i > j)
+    printf("%d\n", i);
+else
+    printf("%d\n", j);
+```
+
+We can write:
+
+```c
+printf("%d\n", i > j ? i : j);
+```
+
+Both forms print the greater of the two values.
+
+**Note:** Conditional expressions are also commonly used in certain kinds of macro definitions.
 
 
 
@@ -315,4 +460,19 @@ else {
 
 
 
->>>>>>> 1b69de2 (Add conditional statements notes)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
