@@ -433,10 +433,213 @@ Both forms print the greater of the two values.
 **Note:** Conditional expressions are also commonly used in certain kinds of macro definitions.
 
 
+## The switch Statement
 
+In programming, we often need to compare an expression against a series of values to determine which one it matches.
 
+One way to do this is by using cascaded `if-else` statements. However, these can become lengthy and difficult to read when there are many conditions.
 
+An alternative is to use the `switch` statement.
 
+### Example Using Cascaded if-else Statements
+
+```c
+if (grade == 4)
+    printf("Excellent");
+else if (grade == 3)
+    printf("Good");
+else if (grade == 2)
+    printf("Average");
+else if (grade == 1)
+    printf("Poor");
+else if (grade == 0)
+    printf("Failing");
+else
+    printf("Illegal grade");
+```
+
+### Equivalent Example Using switch
+
+```c
+switch (grade) {
+    case 4:
+        printf("Excellent");
+        break;
+
+    case 3:
+        printf("Good");
+        break;
+
+    case 2:
+        printf("Average");
+        break;
+
+    case 1:
+        printf("Poor");
+        break;
+
+    case 0:
+        printf("Failing");
+        break;
+
+    default:
+        printf("Illegal grade");
+        break;
+}
+```
+
+### Explanation
+
+When the `switch` statement is executed, the value of `grade` is compared against the case labels `4`, `3`, `2`, `1`, and `0`.
+
+- If `grade` matches `4`, `printf()` displays `"Excellent"`.
+- The `break` statement transfers control to the statement following the `switch`.
+- If `grade` does not match any case label, the `default` case executes and displays `"Illegal grade"`.
+
+A `switch` statement is often easier to read than a long cascaded `if-else` statement when comparing an expression against several constant values.
+
+Depending on the compiler and the conditions, it may also be more efficient.
+
+---
+
+### General Syntax of a switch Statement
+
+```c
+switch (expression) {
+    case constant_expression1:
+        statements;
+        break;
+
+    case constant_expression2:
+        statements;
+        break;
+
+    default:
+        statements;
+}
+```
+
+---
+
+### Structure of a switch Statement
+
+A `switch` statement consists of the following components:
+
+#### 1. Controlling Expression
+
+The keyword `switch` must be followed by an expression enclosed in parentheses.
+
+The controlling expression must have an integer type, such as `int` or `char`.
+
+Floating-point values and strings cannot be used directly as controlling expressions.
+
+#### 2. Case Labels
+
+Each case begins with a label of the form:
+
+```c
+case constant_expression:
+```
+
+A constant expression is an expression whose value can be determined at compile time.
+
+For example:
+
+- `5` is a constant expression.
+- `10 + 5` is also a constant expression.
+
+The constant expression in a case label must have an integer type. Character constants are also allowed.
+
+Ordinary variables and function calls cannot be used as case labels.
+
+#### 3. Statements
+
+Each `case` label can be followed by one or more statements.
+
+Unlike an `if` statement containing multiple statements, a `case` does not require braces to group its statements.
+
+The `break` statement is commonly used to exit the `switch` after executing a matching case.
+
+Without `break`, execution continues into the following statements, including those under subsequent case labels. This is called **fall-through**.
+
+---
+
+### Important Rules
+
+1. Duplicate case values are not allowed within the same `switch` statement.
+2. The order of case labels does not matter when selecting a matching case.
+3. The `default` case is optional.
+4. Each `case` label must contain an integer constant expression.
+5. Multiple case labels can share the same group of statements.
+
+---
+
+### Multiple Case Labels
+
+Only one constant expression can follow each `case` keyword.
+
+However, several case labels can be placed before the same group of statements.
+
+### Example
+
+```c
+switch (grade) {
+    case 4:
+    case 3:
+    case 2:
+    case 1:
+        printf("Passing");
+        break;
+
+    case 0:
+        printf("Failing");
+        break;
+
+    default:
+        printf("Illegal grade");
+        break;
+}
+```
+
+### Explanation
+
+- If `grade` is `4`, `3`, `2`, or `1`, the program displays `"Passing"`.
+- If `grade` is `0`, the program displays `"Failing"`.
+- If `grade` does not match any case, the program displays `"Illegal grade"`.
+
+---
+
+### Compact Form of Multiple Case Labels
+
+To save space, programmers sometimes write multiple case labels on the same line.
+
+```c
+switch (grade) {
+    case 4: case 3: case 2: case 1:
+        printf("Passing");
+        break;
+
+    case 0:
+        printf("Failing");
+        break;
+
+    default:
+        printf("Illegal grade");
+        break;
+}
+```
+
+Both versions behave the same way.
+
+---
+
+### The default Case
+
+A `switch` statement is not required to have a `default` case.
+
+If the `default` case is missing and none of the case labels match, control passes to the statement following the `switch`.
+
+**Note:** The `break` statement in the final `default` case is optional if no statements follow it inside the `switch`.
 
 
 
